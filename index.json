@@ -1,23 +1,28 @@
 {
  "title": "大腦零件參考座標 JSON",
  "date": "2026-12-21",
- "version": "v1",
- "version_name": "第1版（2026-12-21）",
- "files": [
-  {
-   "name": "hypothalamus_nuclei_2026-12-21_v1.json",
-   "kb": 19,
-   "title": "下視丘神經核參考座標｜Hypothalamic nuclei reference"
-  },
+ "version": "v2",
+ "version_name": "第2版（2026-12-21）",
+ "latest": [
   {
    "name": "tracts_landmarks_2026-12-21_v1.json",
    "kb": 35,
    "title": "纖維束地標點（每條 12 點）｜Tract landmarks (12 per tract)"
   },
   {
-   "name": "ventricles_reference_2026-12-21_v1.json",
-   "kb": 40,
+   "name": "ventricles_reference_2026-12-21_v2.json",
+   "kb": 211,
    "title": "腦室系統參考座標｜Ventricular system reference"
+  },
+  {
+   "name": "hypothalamus_nuclei_2026-12-21_v2.json",
+   "kb": 249,
+   "title": "下視丘神經核參考座標｜Hypothalamic nuclei reference"
   }
- ]
+ ],
+ "older": [
+  "ventricles_reference_2026-12-21_v1.json",
+  "hypothalamus_nuclei_2026-12-21_v1.json"
+ ],
+ "template_page": "template_brain_atlas_2026-12-21_v2.html"
 }
