@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>大腦圖譜範本頁｜第3版｜2026-12-21</title>
+<title>大腦圖譜範本頁｜第4版｜2026-12-21</title>
 <style>
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#0d1117;color:#e6e6e6;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block}
@@ -22,19 +22,19 @@ button.on{background:#2f4a6e;border-color:#6aa6ff}
  <button id="play" title="播放／暫停">▶</button>
  <button data-v="front">前</button><button data-v="back">後</button><button data-v="left">左</button><button data-v="right">右</button><button data-v="top">上</button><button data-v="bottom">下</button>
  <button id="zin">＋</button><button id="zout">－</button>
- <button class="tg on" data-g="vent">💧 腦室</button><button class="tg on" data-g="hyp">下視丘核</button><button class="tg on" data-g="tract">纖維束</button>
+ <button class="tg on" data-g="vent">💧 腦室</button><button class="tg on" data-g="thal">視丘</button><button class="tg on" data-g="hyp">下視丘</button><button class="tg on" data-g="bg">基底核</button><button class="tg on" data-g="lim">邊緣系統</button><button class="tg on" data-g="bs">腦幹</button><button class="tg" data-g="tract">纖維束</button>
  <span id="st">⏳ 圖譜載入中…</span>
 </div>
 <canvas id="gz" width="168" height="168"></canvas>
 <div id="tip"></div>
-<div id="ft"><span>Allen Human Reference Atlas 3D 2020（Ding et al., 2016）・Neudorfer et al. 2020（CC BY 4.0）・纖維束走向參考 HCP-1065（Yeh 2022），示意重繪</span><span>第3版｜2026-12-21</span></div>
+<div id="ft"><span>Allen Human Reference Atlas 3D 2020（Ding et al., 2016）・Neudorfer et al. 2020（CC BY 4.0）・纖維束走向參考 HCP-1065（Yeh 2022），示意重繪</span><span>第4版｜2026-12-21</span></div>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 
-/* ---------- 1. 從 GitHub 載入圖譜（固定檔名；main＝最新版，換成 v3 等標籤＝固定版本） ---------- */
+/* ---------- 1. 從 GitHub 載入圖譜（固定檔名；main＝最新版，換成 v4 等標籤＝固定版本） ---------- */
 const BASE='https://raw.githubusercontent.com/ayuan1973/brain-atlas-json/main/';
-const FILES={tracts:'data/tracts.json',vents:'data/ventricles.json',hyp:'data/hypothalamus.json'};
+const FILES={tracts:'data/tracts.json',vents:'data/ventricles.json',hyp:'data/hypothalamus.json',thal:'data/thalamus.json',bg:'data/basal_ganglia.json',lim:'data/limbic.json',bs:'data/brainstem.json'};
 async function loadAtlas(){const o={};for(const [k,f] of Object.entries(FILES)){const r=await fetch(BASE+f);if(!r.ok)throw new Error(f+' HTTP '+r.status);o[k]=await r.json()}return o}
 function meshGeo(m){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(m.v.map(x=>x*m.scale),3));g.setIndex(m.f);g.computeVertexNormals();return g}
 
@@ -47,7 +47,7 @@ scene.add(new THREE.HemisphereLight(0xffffff,0x334455,1.1));
 const key=new THREE.DirectionalLight(0xffffff,1.6);key.position.set(60,120,-120);scene.add(key);
 const rim=new THREE.DirectionalLight(0x9cc8ff,.8);rim.position.set(-80,-30,140);scene.add(rim);
 const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotateSpeed=1.2;
-const G={vent:new THREE.Group(),hyp:new THREE.Group(),tract:new THREE.Group()};Object.values(G).forEach(g=>scene.add(g));
+const G={vent:new THREE.Group(),hyp:new THREE.Group(),tract:new THREE.Group(),thal:new THREE.Group(),bg:new THREE.Group(),lim:new THREE.Group(),bs:new THREE.Group()};Object.values(G).forEach(g=>scene.add(g));
 const pick=[];
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
@@ -67,6 +67,19 @@ function build(A){
     const r=t.landmarks.reduce((s,l)=>s+l.r_mm,0)/t.landmarks.length*.55;
     const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),96,r,10),new THREE.MeshStandardMaterial({color:t.color,roughness:.45}));
     m.userData.name=t.zh;G.tract.add(m);pick.push(m);
+  }
+  // 第4版新增：視丘、基底核、邊緣系統、腦幹（parts 結構相同；皮質與小腦皮質半透明當背景）
+  const BACK=new Set(['limbic_ctx','insula','cerebellum']);
+  for(const key of ['thal','bg','lim','bs']){
+    for(const p of A[key].parts){
+      const bg=BACK.has(p.group)&&p.abbr!=='CbDN';
+      const m=new THREE.Mesh(meshGeo(p.mesh),new THREE.MeshStandardMaterial({color:p.color,roughness:.55,transparent:bg,opacity:bg?.22:1,depthWrite:!bg}));
+      m.userData.name=p.zh;G[key].add(m);pick.push(m);
+    }
+  }
+  for(const q of A.bs.points){                   // 腦幹小核：圖譜沒有形狀，用小球標位置
+    const m=new THREE.Mesh(new THREE.SphereGeometry(1,12,8),new THREE.MeshStandardMaterial({color:0xe0e0e0}));
+    m.position.set(...q.xyz);m.userData.name=q.zh+'（'+q.evidence+'）';G.bs.add(m);pick.push(m);
   }
 }
 
@@ -97,8 +110,8 @@ function gizmo(){gx.clearRect(0,0,168,168);const q=cam.quaternion.clone().invert
 
 (function loop(){requestAnimationFrame(loop);ctl.update();R.render(scene,cam);gizmo();if(ctl.autoRotate)mark()})();
 
-loadAtlas().then(A=>{build(A);box.setFromObject(G.vent).union(new THREE.Box3().setFromObject(G.hyp));box.getCenter(C);
+loadAtlas().then(A=>{build(A);G.tract.visible=false;box.setFromObject(G.vent);box.getCenter(C);
   D=box.getSize(new THREE.Vector3()).length()*1.9;view('front');
-  st.textContent=`✅ 圖譜已載入：纖維束 ${A.tracts.tracts.length} 條｜腦室 ${A.vents.ventricles.length} 部分｜下視丘核 ${A.hyp.nuclei.length} 個`;
+  st.textContent=`✅ 圖譜已載入：腦室 ${A.vents.ventricles.length}｜視丘 ${A.thal.parts.length}｜下視丘 ${A.hyp.nuclei.length}｜基底核 ${A.bg.parts.length}｜邊緣 ${A.lim.parts.length}｜腦幹 ${A.bs.parts.length}＋${A.bs.points.length} 點｜纖維束 ${A.tracts.tracts.length}`;
 }).catch(e=>{st.textContent='❌ 圖譜載入失敗：'+e.message});
 </script></body></html>

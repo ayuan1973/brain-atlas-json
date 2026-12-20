@@ -1,10 +1,10 @@
 {
  "title": "大腦零件參考座標 JSON",
  "date": "2026-12-21",
- "version": "v3",
- "version_name": "第3版（2026-12-21）",
+ "version": "v4",
+ "version_name": "第4版（2026-12-21）",
  "latest_url": "https://raw.githubusercontent.com/ayuan1973/brain-atlas-json/main/",
- "pinned_url": "https://raw.githubusercontent.com/ayuan1973/brain-atlas-json/v3/",
+ "pinned_url": "https://raw.githubusercontent.com/ayuan1973/brain-atlas-json/v4/",
  "files": [
   {
    "name": "data/tracts.json",
@@ -20,6 +20,26 @@
    "name": "data/hypothalamus.json",
    "kb": 249,
    "title": "下視丘神經核參考座標｜Hypothalamic nuclei reference"
+  },
+  {
+   "name": "data/thalamus.json",
+   "kb": 641,
+   "title": "視丘各核｜Thalamic nuclei"
+  },
+  {
+   "name": "data/basal_ganglia.json",
+   "kb": 254,
+   "title": "基底核｜Basal ganglia"
+  },
+  {
+   "name": "data/limbic.json",
+   "kb": 586,
+   "title": "邊緣系統｜Limbic system"
+  },
+  {
+   "name": "data/brainstem.json",
+   "kb": 362,
+   "title": "腦幹核團與小腦｜Brainstem nuclei and cerebellum"
   },
   {
    "name": "template.html",

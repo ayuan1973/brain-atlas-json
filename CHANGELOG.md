@@ -2,6 +2,15 @@
 
 每一版都有對應的 GitHub 標籤（tag），可用 `https://raw.githubusercontent.com/ayuan1973/brain-atlas-json/<標籤>/<檔名>` 讀到當時的檔案。
 
+## v4｜2026-12-21
+
+- 新增 `data/thalamus.json`（視丘各核、上視丘、底視丘，47 個零件）。
+- 新增 `data/basal_ganglia.json`（紋狀體、蒼白球、視丘下核、黑質、屏狀核，22 個零件）。
+- 新增 `data/limbic.json`（杏仁核、海馬、穹窿、中隔、基底前腦、終紋床核、邊緣皮質、島葉，61 個零件）。
+- 新增 `data/brainstem.json`（中腦、橋腦、延腦、小腦腳、小腦，30 個零件；另 25 個單點小核）。
+- 範本頁 `template.html` 改為載入全部 7 個資料檔，各有顯示開關。
+- 原有三個檔（tracts、ventricles、hypothalamus）內容不變。
+
 ## v3｜2026-12-21
 
 - 改為固定檔名：`data/tracts.json`、`data/ventricles.json`、`data/hypothalamus.json`、`template.html`。
